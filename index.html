@@ -1545,7 +1545,8 @@
             <!-- Navigasi Tab Admin -->
             <div class="flex flex-wrap gap-2 mb-6">
                 <button onclick="switchAdminTab('tampilan')" id="adm-tab-tampilan" class="px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 font-semibold text-sm">1. Koreksi Tampilan &amp; Teks</button>
-                <button onclick="switchAdminTab('file')" id="adm-tab-file" class="px-5 py-2.5 rounded-xl bg-nw-green text-white font-bold text-sm shadow-sm">2. Upload &amp; Kelola File Dokumen</button>
+                <button onclick="switchAdminTab('foto')" id="adm-tab-foto" class="px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 font-semibold text-sm">2. Foto Guru</button>
+                <button onclick="switchAdminTab('file')" id="adm-tab-file" class="px-5 py-2.5 rounded-xl bg-nw-green text-white font-bold text-sm shadow-sm">3. Upload &amp; Kelola File Dokumen</button>
             </div>
 
             <!-- TAB ADMIN 1: KOREKSI TAMPILAN & TEKS -->
@@ -2189,7 +2190,7 @@
         }
 
         function switchAdminTab(tab) {
-            ['tampilan', 'file'].forEach(t => {
+            ['tampilan', 'foto', 'file'].forEach(t => {
                 const btn = document.getElementById(`adm-tab-${t}`);
                 const panel = document.getElementById(`adm-panel-${t}`);
                 if (t === tab) {
@@ -2224,10 +2225,10 @@
             { id: 'g9', name: 'Ustazah Baiq Azlina, S.Pd.I', role: 'Kepala Asrama • Guru Aqidah Akhlak', nip: 'Jabatan: Kepala Asrama', photo: 'img/BAIQ AZLINA.jpg' },
             { id: 'g10', name: "Ustazah Jami'ah, S.Pd.I", role: 'Kepala Lab. IPA • Guru Prakarya', nip: 'Jabatan: Kepala Lab. IPA', photo: 'img/JAMIAH.jpg' },
             { id: 'g11', name: 'Ustazah Siti Hidayati, S.Pd', role: 'Kepala Lab. Komputer • Guru Mahfuzoth', nip: 'Jabatan: Kepala Lab. Komputer', photo: 'img/hidayati.jfif' },
-            { id: 'g12', name: 'Ustazah Sri Wahyuni, S.Pd', role: 'Wali Kelas VII • Guru Bahasa Indonesia', nip: 'Jabatan: Guru / Wali Kelas VII', photo: 'img/nur.jfif' },
+            { id: 'g12', name: 'Ustazah Sri Wahyuni, S.Pd', role: 'Wali Kelas VII • Guru Bahasa Indonesia', nip: 'Jabatan: Guru / Wali Kelas VII', photo: '' },
             { id: 'g13', name: 'Ust. Abdul Muhid, S.Pd.I', role: 'Guru Ke-NW-an', nip: 'Jabatan: Guru Mapel', photo: 'img/muhid.jfif' },
             { id: 'g14', name: 'Ust. Sahiril Ihwan, QH, S.Pd', role: 'Guru Bahasa Arab', nip: 'Jabatan: Guru Mapel', photo: 'img/SAHIRIL IHWAN.jfif' },
-            { id: 'g15', name: 'Ustazah Nurhayati, S.Pd', role: 'Guru Matematika', nip: 'Jabatan: Guru Mapel', photo: 'img/phto.jfif' },
+            { id: 'g15', name: 'Ustazah Nurhayati, S.Pd', role: 'Guru Matematika', nip: 'Jabatan: Guru Mapel', photo: 'img/nur.jfif' },
             { id: 'g16', name: 'Tontowi, S.Kom', role: 'Kepala TU • Guru Teknik Informasi & Komunikasi', nip: 'Jabatan: Kepala Tata Usaha', photo: 'img/TONTOWI.jpg' },
             { id: 'g17', name: 'Ust. Muhammad Ihsan, S.Pd.I', role: "Guru Baca Tulis Al-Qur'an", nip: 'Jabatan: Guru Mapel', photo: 'img/Muhammad Ihsan.jfif' }
         ];
@@ -2238,7 +2239,7 @@
             return defaultData.map(defaultItem => {
                 const storedItem = storedData.find(item => item.id === defaultItem.id);
                 return storedItem
-                    ? { ...defaultItem, ...storedItem, photo: storedItem.photo || defaultItem.photo }
+                    ? { ...defaultItem, ...storedItem, photo: storedItem.photo === undefined ? defaultItem.photo : storedItem.photo }
                     : { ...defaultItem };
             }).concat(storedData.filter(item => !defaultData.some(defaultItem => defaultItem.id === item.id)));
         }
@@ -2255,13 +2256,32 @@
         let currentUploadTarget = null;
         let pendingNewGuruPhoto = '';
 
+        const guruPhotoMigrationKey = 'dmnw_guru_photo_migration_v1';
+        if (localStorage.getItem(guruPhotoMigrationKey) !== 'done') {
+            const sriWahyuni = guruData.find(guru => guru.id === 'g12');
+            const nurhayati = guruData.find(guru => guru.id === 'g15');
+            if (sriWahyuni && nurhayati) {
+                sriWahyuni.photo = '';
+                nurhayati.photo = 'img/nur.jfif';
+                if (saveGuruStorage()) {
+                    try {
+                        localStorage.setItem(guruPhotoMigrationKey, 'done');
+                    } catch (e) {
+                        showCustomModal('Info Penyimpanan', 'Perubahan foto tersimpan, tetapi penanda pembaruan browser tidak dapat disimpan.');
+                    }
+                }
+            }
+        }
+
         function saveGuruStorage() {
             try {
                 localStorage.setItem('dmnw_pimpinan_v2', JSON.stringify(pimpinanData));
                 localStorage.setItem('dmnw_guru_v2', JSON.stringify(guruData));
                 if (kepsekHomePhoto) localStorage.setItem('dmnw_kepsek_home_v2', kepsekHomePhoto);
+                return true;
             } catch (e) {
                 showCustomModal('Info Penyimpanan', 'Ukuran foto cukup besar sehingga hanya tampil sementara di sesi ini.');
+                return false;
             }
         }
 
@@ -2330,12 +2350,52 @@
                 if (adminGuruGrid) {
                     const admCard = document.createElement('div');
                     admCard.className = 'bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center gap-3.5';
-                    admCard.innerHTML = cardHtml;
+                    const adminUploadControl = guru.id === 'g12'
+                        ? `<label class="absolute bottom-1 inset-x-1 cursor-pointer rounded bg-nw-dark/85 px-1 py-0.5 text-center text-[10px] font-bold text-white hover:bg-nw-dark">
+                               Upload Foto
+                               <input type="file" accept="image/*" class="hidden" onchange="uploadGuruPhoto(event, 'g12')">
+                           </label>`
+                        : '';
+                    admCard.innerHTML = `
+                        <div class="relative w-20 h-24 rounded-xl overflow-hidden border-2 border-nw-gold/50 flex-shrink-0 shadow-sm">
+                            ${avatarHtml}
+                            ${adminUploadControl}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-sm sm:text-base text-slate-900 leading-snug">${guru.name}</h4>
+                            <p class="text-xs text-nw-green font-semibold mt-1">${guru.role}</p>
+                            <p class="text-[11px] text-slate-400 mt-1.5">${guru.nip || 'Tenaga Pendidik Madrasah'}</p>
+                        </div>
+                    `;
                     adminGuruGrid.appendChild(admCard);
                 }
             });
 
             lucide.createIcons();
+        }
+
+        function uploadGuruPhoto(event, guruId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+                event.target.value = '';
+                showCustomModal('File Tidak Valid', 'Pilih file gambar untuk foto guru.');
+                return;
+            }
+
+            const guru = guruData.find(item => item.id === guruId);
+            if (!guru) {
+                event.target.value = '';
+                showCustomModal('Guru Tidak Ditemukan', 'Data guru yang dipilih tidak tersedia.');
+                return;
+            }
+
+            compressImageFile(file, function(base64Img) {
+                guru.photo = base64Img;
+                saveGuruStorage();
+                renderAllStaff();
+            });
+            event.target.value = '';
         }
 
         function compressImageFile(file, callback) {
