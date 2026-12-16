@@ -341,7 +341,7 @@
                             </button>
                         </div>
 
-                        <h4 class="font-bold text-lg text-nw-green">Sukriadi, S.Pd.I</h4>
+                        <h4 id="display-kepsek-name" class="font-bold text-lg text-nw-green">Sukriadi, S.Pd.I</h4>
                         <p class="text-sm text-slate-500">Kepala MTsS Darul Muhsinin NW Surabaya Utara</p>                       
                             
                         </button><button onclick="switchPage('akademik', 'guru')" class="mt-5 px-4 py-2 bg-nw-green text-white text-xs font-semibold rounded-full hover:bg-nw-dark transition">
@@ -1501,7 +1501,7 @@
     ====================================================================== -->
     <div id="page-admin" class="min-h-screen bg-slate-100 pb-16 hidden">
         <!-- Login Gate Admin -->
-        <div id="admin-login-box" class="max-w-md mx-auto pt-16 px-4 hidden">
+        <div id="admin-login-box" class="max-w-md mx-auto pt-16 px-4">
             <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
                 <div class="bg-nw-dark text-white p-6 text-center border-b-4 border-nw-gold">
                     <div class="w-12 h-12 rounded-2xl bg-nw-gold text-nw-dark mx-auto flex items-center justify-center mb-3">
@@ -1510,7 +1510,20 @@
                     <h2 class="text-xl font-extrabold">Login Administrator Madrasah</h2>
                     <p class="text-xs text-nw-cream/80 mt-1">MTsS Darul Muhsinin NWDI Surabaya Utara</p>
                 </div>
-                <div class="p-7 text-center"><p class="text-sm text-slate-600">Panel admin sementara dinonaktifkan.</p></div>
+                <form onsubmit="handleAdminLogin(event)" class="p-7 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Username Admin</label>
+                        <input type="text" id="admin-user" value="admin" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nw-green outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+                        <input type="password" id="admin-pass" value="admin123" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nw-green outline-none text-sm font-semibold">
+                        <p class="text-[11px] text-slate-400 mt-1">Default login: <strong>admin</strong> / <strong>admin123</strong></p>
+                    </div>
+                    <button type="submit" class="w-full bg-nw-green hover:bg-nw-dark text-white font-bold py-3.5 rounded-xl shadow transition">
+                        Masuk Dashboard Admin
+                    </button>
+                </form>
             </div>
         </div>
 
@@ -1953,8 +1966,7 @@
         let documentFiles = JSON.parse(localStorage.getItem('dmnw_docs')) || [
             { id: 'd1', title: 'Panduan Pendaftaran PPDB 2026/2027', category: 'PPDB', fileName: 'Panduan_PPDB_MTsS_DMNWDI.txt', size: '2 KB', dataUrl: 'data:text/plain;charset=utf-8,' + encodeURIComponent('Syarat PPDB MTsS Darul Muhsinin NW Surabaya Utara:\n1. Fotokopi Ijazah/SKL SD/MI\n2. Fotokopi Kartu Keluarga (KK)\n3. Fotokopi Akta Kelahiran\n4. Nomor NISN') }
         ];
-        let isAdminLoggedIn = false;
-        sessionStorage.removeItem('dmnw_admin_auth');
+        let isAdminLoggedIn = sessionStorage.getItem('dmnw_admin_auth') === 'true';
 
         function applySiteConfig() {
             document.getElementById('display-hero-title').textContent = siteConfig.heroTitle;
@@ -2158,7 +2170,15 @@
 
         function handleAdminLogin(e) {
             e.preventDefault();
-            showCustomModal('Admin Nonaktif', 'Panel admin sementara dinonaktifkan.');
+            const u = document.getElementById('admin-user').value.trim();
+            const p = document.getElementById('admin-pass').value.trim();
+            if (u === 'admin' && p === 'admin123') {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('dmnw_admin_auth', 'true');
+                updateAdminView();
+            } else {
+                showCustomModal('Login Gagal', 'Username atau password admin salah. Gunakan admin / admin123.');
+            }
         }
 
         function logoutAdmin() {
@@ -2448,11 +2468,6 @@
         mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
         function switchPage(page, subTarget = null) {
-            if (page === 'admin') {
-                showCustomModal('Admin Nonaktif', 'Panel admin sementara dinonaktifkan.');
-                return;
-            }
-
             mobileMenu.classList.add('hidden');
             
             const pages = ['home', 'akademik', 'ppdb', 'cbt', 'admin'];
