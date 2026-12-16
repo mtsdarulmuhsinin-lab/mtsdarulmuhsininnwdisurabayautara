@@ -214,7 +214,6 @@
 
                     <!-- Portal CBT Button & Mobile Trigger -->
                     <div class="flex items-center gap-2.5">
-                        <button onclick="switchPage('admin')" class="inline-flex items-center gap-1.5 bg-nw-cream hover:bg-amber-100 text-nw-dark text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl border border-nw-gold/60 transition">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings w-4 h-4 text-nw-green"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
                             <span class="hidden sm:inline">Admin</span>
                         </button>
@@ -238,7 +237,6 @@
                 <button onclick="switchPage('ppdb')" class="w-full text-left block px-3 py-2.5 rounded-lg font-bold text-nw-gold hover:bg-slate-50">Formulir PPDB Online</button>
                 <button onclick="switchPage('home', 'berita')" class="w-full text-left block px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Berita &amp; Kegiatan</button>
                 <button onclick="switchPage('home', 'kontak')" class="w-full text-left block px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Kontak &amp; Lokasi</button>
-                <button onclick="switchPage('admin')" class="w-full text-left block px-3 py-2.5 rounded-lg font-bold text-nw-green bg-emerald-50">Panel Admin Website</button>
             </div>
         </header>
     </div>
@@ -535,7 +533,6 @@
                             <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="images" aria-hidden="true" class="lucide lucide-images w-5 h-5 text-nw-green"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg> Galeri Foto Kegiatan
                             </h3>
-                            <button onclick="switchPage('admin')" class="text-xs font-bold text-nw-green hover:underline">+ Kelola Foto di Admin</button>
                         </div>
                         <div id="public-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         <div class="group relative rounded-xl overflow-hidden border border-slate-200 aspect-square bg-slate-100">
@@ -551,7 +548,6 @@
                             <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="folder-down" aria-hidden="true" class="lucide lucide-folder-down w-5 h-5 text-nw-gold"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path><path d="M12 10v6"></path><path d="m15 13-3 3-3-3"></path></svg> Dokumen &amp; Unduhan
                             </h3>
-                            <button onclick="switchPage('admin')" class="text-xs font-bold text-nw-green hover:underline">+ Upload File</button>
                         </div>
                         <div id="public-files-list" class="space-y-2.5 text-sm">
                         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-nw-green/40 transition">
@@ -1514,25 +1510,12 @@
                     <h2 class="text-xl font-extrabold">Login Administrator Madrasah</h2>
                     <p class="text-xs text-nw-cream/80 mt-1">MTsS Darul Muhsinin NWDI Surabaya Utara</p>
                 </div>
-                <form onsubmit="handleAdminLogin(event)" class="p-7 space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Username Admin</label>
-                        <input type="text" id="admin-user" value="admin" required="" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nw-green outline-none text-sm font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
-                        <input type="password" id="admin-pass" value="admin123" required="" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nw-green outline-none text-sm font-semibold">
-                        <p class="text-[11px] text-slate-400 mt-1">Default login: <strong>admin</strong> / <strong>admin123</strong></p>
-                    </div>
-                    <button type="submit" class="w-full bg-nw-green hover:bg-nw-dark text-white font-bold py-3.5 rounded-xl shadow transition">
-                        Masuk Dashboard Admin
-                    </button>
-                </form>
+                <div class="p-7 text-center"><p class="text-sm text-slate-600">Panel admin sementara dinonaktifkan.</p></div>
             </div>
         </div>
 
         <!-- Dashboard Utama Admin -->
-        <div id="admin-dashboard-box" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div id="admin-dashboard-box" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
             <div class="bg-nw-dark text-white rounded-3xl p-6 sm:p-8 mb-8 border-b-4 border-nw-gold flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <span class="px-3 py-1 rounded-full bg-nw-gold text-nw-dark text-xs font-extrabold uppercase">Panel Kontrol CMS</span>
@@ -1970,7 +1953,8 @@
         let documentFiles = JSON.parse(localStorage.getItem('dmnw_docs')) || [
             { id: 'd1', title: 'Panduan Pendaftaran PPDB 2026/2027', category: 'PPDB', fileName: 'Panduan_PPDB_MTsS_DMNWDI.txt', size: '2 KB', dataUrl: 'data:text/plain;charset=utf-8,' + encodeURIComponent('Syarat PPDB MTsS Darul Muhsinin NW Surabaya Utara:\n1. Fotokopi Ijazah/SKL SD/MI\n2. Fotokopi Kartu Keluarga (KK)\n3. Fotokopi Akta Kelahiran\n4. Nomor NISN') }
         ];
-        let isAdminLoggedIn = sessionStorage.getItem('dmnw_admin_auth') === 'true';
+        let isAdminLoggedIn = false;
+        sessionStorage.removeItem('dmnw_admin_auth');
 
         function applySiteConfig() {
             document.getElementById('display-hero-title').textContent = siteConfig.heroTitle;
@@ -2174,15 +2158,7 @@
 
         function handleAdminLogin(e) {
             e.preventDefault();
-            const u = document.getElementById('admin-user').value.trim();
-            const p = document.getElementById('admin-pass').value.trim();
-            if (u === 'admin' && p === 'admin123') {
-                isAdminLoggedIn = true;
-                sessionStorage.setItem('dmnw_admin_auth', 'true');
-                updateAdminView();
-            } else {
-                showCustomModal('Login Gagal', 'Username atau password admin salah. Gunakan admin / admin123.');
-            }
+            showCustomModal('Admin Nonaktif', 'Panel admin sementara dinonaktifkan.');
         }
 
         function logoutAdmin() {
@@ -2472,6 +2448,11 @@
         mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
         function switchPage(page, subTarget = null) {
+            if (page === 'admin') {
+                showCustomModal('Admin Nonaktif', 'Panel admin sementara dinonaktifkan.');
+                return;
+            }
+
             mobileMenu.classList.add('hidden');
             
             const pages = ['home', 'akademik', 'ppdb', 'cbt', 'admin'];
