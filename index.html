@@ -2208,38 +2208,54 @@
 
         // --- 1. MANAJEMEN DATA & FOTO GURU / PIMPINAN ---
         const defaultPimpinan = [
-            { id: 'p1', role: 'Kepala Madrasah', name: 'Sukriadi, S.Pd.I', desc: 'Pimpinan & Penanggung Jawab Madrasah', photo: '' },
-            { id: 'p2', role: 'Waka Kurikulum', name: 'Ust. H. Hirlan Nurjaya, S.Pd', desc: 'Mapel: Penjaskes', photo: '' },
-            { id: 'p3', role: 'Waka Kesiswaan', name: 'Ustazah Nurul Wahidah, S.Pd', desc: 'Mapel: Ilmu Pengetahuan Alam', photo: '' },
-            { id: 'p4', role: 'Waka Humas', name: 'Ust. Sukmawardi, S.Pd', desc: "Mapel: Qur'an Hadits", photo: '' },
-            { id: 'p5', role: 'Waka Sarpras', name: 'Ust. Zakaria, S.Pd', desc: 'Mapel: Ilmu Pengetahuan Sosial', photo: '' },
-            { id: 'p6', role: 'Kepala Tata Usaha (TU)', name: 'Tontowi, S.Kom', desc: 'Mapel: Teknik Informasi & Komunikasi', photo: '' }
+            { id: 'p1', role: 'Kepala Madrasah', name: 'Sukriadi, S.Pd.I', desc: 'Pimpinan & Penanggung Jawab Madrasah', photo: 'img/SUKRIADI.png' },
+            { id: 'p2', role: 'Waka Kurikulum', name: 'Ust. H. Hirlan Nurjaya, S.Pd', desc: 'Mapel: Penjaskes', photo: 'img/HIRLAN.JPG' },
+            { id: 'p3', role: 'Waka Kesiswaan', name: 'Ustazah Nurul Wahidah, S.Pd', desc: 'Mapel: Ilmu Pengetahuan Alam', photo: 'img/Photo Nurul Wahidah.jpg' },
+            { id: 'p4', role: 'Waka Humas', name: 'Ust. Sukmawardi, S.Pd', desc: "Mapel: Qur'an Hadits", photo: 'img/SUKMAWARDI.jfif' },
+            { id: 'p5', role: 'Waka Sarpras', name: 'Ust. Zakaria, S.Pd', desc: 'Mapel: Ilmu Pengetahuan Sosial', photo: 'img/Photo Zakaria.jpg' },
+            { id: 'p6', role: 'Kepala Tata Usaha (TU)', name: 'Tontowi, S.Kom', desc: 'Mapel: Teknik Informasi & Komunikasi', photo: 'img/TONTOWI.jpg' }
         ];
 
         const defaultGuru = [
-            { id: 'g1', name: 'Sukriadi, S.Pd.I', role: 'Kepala Madrasah', nip: 'Pimpinan Madrasah', photo: '' },
-            { id: 'g2', name: 'Ust. H. Hirlan Nurjaya, S.Pd', role: 'Waka Kurikulum • Guru Penjaskes', nip: 'Jabatan: Waka Kurikulum', photo: '' },
-            { id: 'g3', name: 'Ustazah Nurul Wahidah, S.Pd', role: 'Waka Kesiswaan • Guru Ilmu Pengetahuan Alam', nip: 'Jabatan: Waka Kesiswaan', photo: '' },
-            { id: 'g4', name: 'Ust. Sukmawardi, S.Pd', role: "Waka Humas • Guru Qur'an Hadits", nip: 'Jabatan: Waka Humas', photo: '' },
-            { id: 'g5', name: 'Ust. Zakaria, S.Pd', role: 'Waka Sarpras • Guru Ilmu Pengetahuan Sosial', nip: 'Jabatan: Waka Sarpras', photo: '' },
-            { id: 'g6', name: 'Ustazah Mustiana, S.Pd.I', role: 'Kepala Perpustakaan • Guru Sejarah Kebudayaan Islam', nip: 'Jabatan: Kepala Perpustakaan', photo: '' },
-            { id: 'g7', name: 'Ustazah Siti Ayasofia Aprilia, S.Pd', role: 'Kepala Lab. Bahasa • Guru Bahasa Inggris', nip: 'Jabatan: Kepala Lab. Bahasa', photo: '' },
-            { id: 'g8', name: 'Ustazah Surniwati, S.Pd.I', role: 'Pembina Ekstrakurikuler • Guru Fiqih', nip: 'Jabatan: Pembina Ekstrakurikuler', photo: '' },
-            { id: 'g9', name: 'Ustazah Baiq Azlina, S.Pd.I', role: 'Kepala Asrama • Guru Aqidah Akhlak', nip: 'Jabatan: Kepala Asrama', photo: '' },
-            { id: 'g10', name: "Ustazah Jami'ah, S.Pd.I", role: 'Kepala Lab. IPA • Guru Prakarya', nip: 'Jabatan: Kepala Lab. IPA', photo: '' },
-            { id: 'g11', name: 'Ustazah Siti Hidayati, S.Pd', role: 'Kepala Lab. Komputer • Guru Mahfuzoth', nip: 'Jabatan: Kepala Lab. Komputer', photo: '' },
-            { id: 'g12', name: 'Ustazah Sri Wahyuni, S.Pd', role: 'Wali Kelas VII • Guru Bahasa Indonesia', nip: 'Jabatan: Guru / Wali Kelas VII', photo: '' },
-            { id: 'g13', name: 'Ust. Abdul Muhid, S.Pd.I', role: 'Guru Ke-NW-an', nip: 'Jabatan: Guru Mapel', photo: '' },
-            { id: 'g14', name: 'Ust. Sahiril Ihwan, QH, S.Pd', role: 'Guru Bahasa Arab', nip: 'Jabatan: Guru Mapel', photo: '' },
-            { id: 'g15', name: 'Ustazah Nurhayati, S.Pd', role: 'Guru Matematika', nip: 'Jabatan: Guru Mapel', photo: '' },
-            { id: 'g16', name: 'Tontowi, S.Kom', role: 'Kepala TU • Guru Teknik Informasi & Komunikasi', nip: 'Jabatan: Kepala Tata Usaha', photo: '' },
-            { id: 'g17', name: 'Ust. Muhammad Ihsan, S.Pd.I', role: "Guru Baca Tulis Al-Qur'an", nip: 'Jabatan: Guru Mapel', photo: '' }
+            { id: 'g1', name: 'Sukriadi, S.Pd.I', role: 'Kepala Madrasah', nip: 'Pimpinan Madrasah', photo: 'img/SUKRIADI.png' },
+            { id: 'g2', name: 'Ust. H. Hirlan Nurjaya, S.Pd', role: 'Waka Kurikulum • Guru Penjaskes', nip: 'Jabatan: Waka Kurikulum', photo: 'img/HIRLAN.JPG' },
+            { id: 'g3', name: 'Ustazah Nurul Wahidah, S.Pd', role: 'Waka Kesiswaan • Guru Ilmu Pengetahuan Alam', nip: 'Jabatan: Waka Kesiswaan', photo: 'img/Photo Nurul Wahidah.jpg' },
+            { id: 'g4', name: 'Ust. Sukmawardi, S.Pd', role: "Waka Humas • Guru Qur'an Hadits", nip: 'Jabatan: Waka Humas', photo: 'img/SUKMAWARDI.jfif' },
+            { id: 'g5', name: 'Ust. Zakaria, S.Pd', role: 'Waka Sarpras • Guru Ilmu Pengetahuan Sosial', nip: 'Jabatan: Waka Sarpras', photo: 'img/Photo Zakaria.jpg' },
+            { id: 'g6', name: 'Ustazah Mustiana, S.Pd.I', role: 'Kepala Perpustakaan • Guru Sejarah Kebudayaan Islam', nip: 'Jabatan: Kepala Perpustakaan', photo: 'img/MUSTIANA.jpg' },
+            { id: 'g7', name: 'Ustazah Siti Ayasofia Aprilia, S.Pd', role: 'Kepala Lab. Bahasa • Guru Bahasa Inggris', nip: 'Jabatan: Kepala Lab. Bahasa', photo: 'img/AYASOFIA.jpg' },
+            { id: 'g8', name: 'Ustazah Surniwati, S.Pd.I', role: 'Pembina Ekstrakurikuler • Guru Fiqih', nip: 'Jabatan: Pembina Ekstrakurikuler', photo: 'img/SURNIWATI.jpg' },
+            { id: 'g9', name: 'Ustazah Baiq Azlina, S.Pd.I', role: 'Kepala Asrama • Guru Aqidah Akhlak', nip: 'Jabatan: Kepala Asrama', photo: 'img/BAIQ AZLINA.jpg' },
+            { id: 'g10', name: "Ustazah Jami'ah, S.Pd.I", role: 'Kepala Lab. IPA • Guru Prakarya', nip: 'Jabatan: Kepala Lab. IPA', photo: 'img/JAMIAH.jpg' },
+            { id: 'g11', name: 'Ustazah Siti Hidayati, S.Pd', role: 'Kepala Lab. Komputer • Guru Mahfuzoth', nip: 'Jabatan: Kepala Lab. Komputer', photo: 'img/hidayati.jfif' },
+            { id: 'g12', name: 'Ustazah Sri Wahyuni, S.Pd', role: 'Wali Kelas VII • Guru Bahasa Indonesia', nip: 'Jabatan: Guru / Wali Kelas VII', photo: 'img/nur.jfif' },
+            { id: 'g13', name: 'Ust. Abdul Muhid, S.Pd.I', role: 'Guru Ke-NW-an', nip: 'Jabatan: Guru Mapel', photo: 'img/muhid.jfif' },
+            { id: 'g14', name: 'Ust. Sahiril Ihwan, QH, S.Pd', role: 'Guru Bahasa Arab', nip: 'Jabatan: Guru Mapel', photo: 'img/SAHIRIL IHWAN.jfif' },
+            { id: 'g15', name: 'Ustazah Nurhayati, S.Pd', role: 'Guru Matematika', nip: 'Jabatan: Guru Mapel', photo: 'img/phto.jfif' },
+            { id: 'g16', name: 'Tontowi, S.Kom', role: 'Kepala TU • Guru Teknik Informasi & Komunikasi', nip: 'Jabatan: Kepala Tata Usaha', photo: 'img/TONTOWI.jpg' },
+            { id: 'g17', name: 'Ust. Muhammad Ihsan, S.Pd.I', role: "Guru Baca Tulis Al-Qur'an", nip: 'Jabatan: Guru Mapel', photo: 'img/Muhammad Ihsan.jfif' }
         ];
 
         // Menggunakan versi storage v2 agar data 17 guru terbaru langsung termuat
-        let pimpinanData = JSON.parse(localStorage.getItem('dmnw_pimpinan_v2')) || defaultPimpinan;
-        let guruData = JSON.parse(localStorage.getItem('dmnw_guru_v2')) || defaultGuru;
-        let kepsekHomePhoto = localStorage.getItem('dmnw_kepsek_home_v2') || '';
+        function mergeStaffWithDefaults(storedData, defaultData) {
+            if (!Array.isArray(storedData)) return defaultData.map(item => ({ ...item }));
+            return defaultData.map(defaultItem => {
+                const storedItem = storedData.find(item => item.id === defaultItem.id);
+                return storedItem
+                    ? { ...defaultItem, ...storedItem, photo: storedItem.photo || defaultItem.photo }
+                    : { ...defaultItem };
+            }).concat(storedData.filter(item => !defaultData.some(defaultItem => defaultItem.id === item.id)));
+        }
+
+        let pimpinanData = mergeStaffWithDefaults(
+            JSON.parse(localStorage.getItem('dmnw_pimpinan_v2')),
+            defaultPimpinan
+        );
+        let guruData = mergeStaffWithDefaults(
+            JSON.parse(localStorage.getItem('dmnw_guru_v2')),
+            defaultGuru
+        );
+        let kepsekHomePhoto = localStorage.getItem('dmnw_kepsek_home_v2') || defaultGuru[0].photo;
         let currentUploadTarget = null;
         let pendingNewGuruPhoto = '';
 
